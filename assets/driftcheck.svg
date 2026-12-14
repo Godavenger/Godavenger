@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 96" width="120" height="96" role="img" aria-label="driftcheck">
+  <rect width="96" height="96" rx="21" fill="#092839"/>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="6">
+    <path stroke="#4a7987" d="M15 72L36 51L52 61L81 31"/>
+    <path stroke="#8ce0d9" d="M15 50L36 29L52 41L78 15"/>
+    <path stroke="#ffb672" d="M60 70L68 78L84 58"/>
+  </g>
+  <circle cx="36" cy="29" r="6" fill="#fff7e3"/>
+  <circle cx="52" cy="61" r="5" fill="#ffb672"/>
+</svg>

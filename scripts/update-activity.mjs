@@ -51,36 +51,51 @@ export function activityWindow(calendar, today = new Date().toISOString().slice(
 }
 
 export function renderActivity(data) {
-  const left = 64, right = 932, top = 156, bottom = 290
-  const max = Math.max(4, ...data.weeks.map(week => week.count))
-  const ceiling = Math.ceil(max / 4) * 4
-  const points = data.weeks.map((week, index) => [left + index * (right - left) / 11, bottom - week.count / ceiling * (bottom - top)])
-  const coords = points.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`)
-  const graph = `M${coords.join(' L')}`
-  const area = `${graph} L${right},${bottom} L${left},${bottom} Z`
-  const dateLabel = date => new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
-  const description = `${data.total} public contributions across ${data.activeDays} active days, from ${data.from} to ${data.to}. Each point is a seven-day total from GitHub's public contribution calendar.`
-  const ticks = Array.from({ length: 5 }, (_, i) => {
-    const y = bottom - i / 4 * (bottom - top)
-    return `<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="#1b293b"/><text x="46" y="${y + 4}" text-anchor="end" class="tick">${ceiling * i / 4}</text>`
-  }).join('')
-  const labels = data.weeks.map((week, index) => index % 2 === 0 || index === 11 ? `<text x="${points[index][0]}" y="316" text-anchor="middle" class="tick">${dateLabel(week.to)}</text>` : '').join('')
-  const dots = points.map(([x, y], index) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.8" fill="#8ce8f3" stroke="#0a1321" stroke-width="2"><title>${escape(`${data.weeks[index].from} to ${data.weeks[index].to}: ${data.weeks[index].count} contributions`)}</title></circle>`).join('')
-  const [lastX, lastY] = points.at(-1)
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 370" width="1000" height="370" role="img" aria-labelledby="title description">
-<title id="title">Building in the open — ${USER}</title><desc id="description">${escape(description)}</desc>
-<defs><linearGradient id="background" x2="1" y2="1"><stop stop-color="#0c1625"/><stop offset="1" stop-color="#080e18"/></linearGradient><linearGradient id="fill" x2="0" y2="1"><stop stop-color="#56d8e8" stop-opacity=".2"/><stop offset="1" stop-color="#56d8e8" stop-opacity="0"/></linearGradient></defs>
-<style>text{font-family:Inter,Segoe UI,Arial,sans-serif}.tick{font-size:13px;fill:#8c9db4}.trace{stroke-dasharray:1;animation:reveal 2.3s ease-out both}.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 3s ease-in-out infinite}@keyframes reveal{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes pulse{0%,100%{opacity:.2;transform:scale(1)}50%{opacity:.6;transform:scale(1.45)}}@media(prefers-reduced-motion:reduce){.trace,.pulse{animation:none}}</style>
-<rect x=".5" y=".5" width="999" height="369" rx="20" fill="url(#background)" stroke="#203247"/>
-<rect x="34" y="35" width="4" height="44" rx="2" fill="#6edce9"/>
-<text x="52" y="48" fill="#68d9e7" font-size="11" font-weight="600" letter-spacing="2.8">THE WORK, OVER TIME</text>
-<text x="52" y="79" fill="#eef5ff" font-size="27" font-weight="600">Building in the open.</text>
-<text x="52" y="105" fill="#91a4bd" font-size="14">Public GitHub contributions · twelve weeks · seven-day totals</text>
-<text x="735" y="59" fill="#e8f8ff" font-size="32" font-weight="600" text-anchor="end">${data.total}</text><text x="735" y="82" fill="#91a4bd" font-size="12" text-anchor="end">contributions</text>
-<line x1="774" y1="35" x2="774" y2="86" stroke="#25374c"/>
-<text x="931" y="59" fill="#e8f8ff" font-size="32" font-weight="600" text-anchor="end">${data.activeDays}<tspan fill="#697e98" font-size="18"> / 84</tspan></text><text x="931" y="82" fill="#91a4bd" font-size="12" text-anchor="end">days with activity</text>
-${ticks}<path d="${area}" fill="url(#fill)"/><path d="${graph}" fill="none" stroke="#67dcea" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="trace"/>${dots}<circle cx="${lastX}" cy="${lastY}" r="8" fill="#67dcea" opacity=".25" class="pulse"/>${labels}
-<text x="52" y="348" fill="#6f859f" font-size="11">GITHUB PUBLIC CALENDAR · THROUGH ${escape(data.to)}</text><text x="947" y="348" fill="#6f859f" font-size="11" text-anchor="end">LEARN / EXPERIMENT / BUILD / IMPROVE</text>
+  const dateLabel = (date, year = false) => new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', {
+    month: 'short', day: 'numeric', year: year ? 'numeric' : undefined, timeZone: 'UTC'
+  })
+  const contributions = data.total === 1 ? 'contribution' : 'contributions'
+  const activeDays = data.activeDays === 1 ? 'active day' : 'active days'
+  const description = `${data.total} public ${contributions} across ${data.activeDays} ${activeDays}, from ${data.from} to ${data.to}. Each bar is one seven-day total, oldest first.`
+  const peak = Math.max(1, ...data.weeks.map(week => week.count))
+  const bars = data.weeks.map(({ from, to, count }, i) => {
+    const height = 108 * count / peak
+    const label = `${from} to ${to}: ${count} ${count === 1 ? 'contribution' : 'contributions'}`
+    const width = String(count).length > 3 ? ' textLength="62" lengthAdjust="spacingAndGlyphs"' : ''
+    return `  <g transform="translate(${62 + 76 * i} 232)">
+    <title>${escape(label)}</title>
+    <rect class="bar" x="-23" y="-${height.toFixed(2)}" width="46" height="${height.toFixed(2)}" rx="5" style="animation-delay:${i * 45}ms"/>
+    <text class="count" y="-${(height + 12).toFixed(2)}"${width}>${count}</text>
+    <text class="date wide" y="39">${dateLabel(to)}</text>
+  </g>`
+  }).join('\n')
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" role="img" aria-labelledby="title description">
+<title id="title">Weekly activity on GitHub — ${USER}</title>
+<desc id="description">${escape(description)}</desc>
+<style>
+  text { font-family:Arial,'Helvetica Neue',sans-serif; fill:#fff7e3 }
+  .summary { font-size:28px }
+  .total { font-weight:bold; fill:#ffcc8d; font-size:1.2em }
+  .count { font-size:22px; font-weight:bold; text-anchor:middle }
+  .date { font-size:18px; text-anchor:middle; fill:#b4d8dd }
+  .range { display:none; font-size:33px; fill:#b4d8dd }
+  .bar { fill:#72d5cb; animation:brighten .6s ease-out backwards }
+  @keyframes brighten { from { opacity:.68 } to { opacity:1 } }
+  @media (max-width:560px) {
+    .wide { display:none }
+    .range { display:inline }
+    .summary { font-size:38px }
+    .count { font-size:33px }
+  }
+  @media (prefers-reduced-motion:reduce) { .bar { animation:none } }
+</style>
+<rect width="960" height="300" rx="16" fill="#092839"/>
+<text x="37" y="57" class="summary"><tspan class="total">${data.total}</tspan> ${contributions}</text>
+<text x="923" y="57" class="summary" text-anchor="end"><tspan class="total">${data.activeDays}</tspan> ${activeDays}</text>
+<path d="M37 234H923" stroke="#40717d" stroke-width="3"/>
+${bars}
+<text x="37" y="278" class="range">${dateLabel(data.from, true)}</text>
+<text x="923" y="278" class="range" text-anchor="end">${dateLabel(data.to, true)}</text>
 </svg>\n`
 }
 

@@ -47,4 +47,31 @@ test('an entirely inactive window renders a zero baseline without invented activ
   assert.doesNotMatch(svg, /NaN|Infinity|<script|<foreignObject/)
   assert.match(svg, /0 public contributions across 0 active days/)
   assert.match(svg, /prefers-reduced-motion:reduce/)
+  assert.equal([...svg.matchAll(/class="bar"[^>]+height="0.00"/g)].length, 12)
+})
+
+test('weekly bars and labels follow the calendar, including four-digit counts', () => {
+  const data = activityWindow(parseCalendar(fixture()), '2026-10-13')
+  const svg = renderActivity(data)
+  const labels = [...svg.matchAll(/<text class="count"[^>]*>(\d+)<\/text>/g)]
+  const heights = [...svg.matchAll(/class="bar"[^>]+height="([\d.]+)"/g)]
+  assert.deepEqual(labels.map(match => Number(match[1])), data.weeks.map(week => week.count))
+  assert.equal(heights.length, 12)
+  assert.ok(Number(heights.at(-1)[1]) > 0)
+  for (const [i, week] of data.weeks.entries()) {
+    const scaled = Number(heights.at(-1)[1]) * week.count / data.weeks.at(-1).count
+    assert.ok(Math.abs(Number(heights[i][1]) - scaled) < 0.01)
+    assert.ok(svg.includes(`${week.from} to ${week.to}: ${week.count} contribution`))
+  }
+  assert.match(labels.at(-1)[0], /textLength=/)
+  assert.match(svg, /Jul 22, 2026/)
+  assert.match(svg, /Oct 13, 2026/)
+})
+
+test('one contribution on a single active day uses singular labels', () => {
+  const days = parseCalendar(fixture()).map(day => ({ ...day, count: 0 }))
+  days.at(-1).count = 1
+  const svg = renderActivity(activityWindow(days, '2026-10-13'))
+  assert.match(svg, /1 public contribution across 1 active day,/)
+  assert.match(svg, /2026-10-07 to 2026-10-13: 1 contribution<\/title>/)
 })

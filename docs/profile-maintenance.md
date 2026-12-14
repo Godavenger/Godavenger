@@ -6,10 +6,15 @@ links to a dated CI run; update the number and link together when useful.
 
 ## Visuals
 
-- `assets/hero.svg` and `assets/learning-loop.svg` are custom, self-contained
-  illustrations. The loop is conceptual, not a measured experiment.
-- `assets/activity.svg` is generated from actual public GitHub contribution data.
-- All three use lightweight CSS animations and respect reduced-motion preferences.
+- `assets/hero.svg` illustrates the image alignment question in the introduction.
+  At 560px and narrower, the name stacks and the subtitle gives way to the art.
+- `assets/satquery.svg` and `assets/driftcheck.svg` illustrate the project links.
+  Their transparent right edge leaves a gap before the text inside each link.
+- `assets/learning-loop.svg` illustrates the process in the expandable section.
+- `assets/activity.svg` shows twelve weekly totals from the public contribution
+  calendar. Wide layouts label week endings. Narrow layouts show the date range.
+  Change `renderActivity` in `scripts/update-activity.mjs` to restyle it.
+- The banner, learning cycle and chart respect reduced-motion preferences.
 - SVGs contain no executable JavaScript, remote fonts, embedded web pages, or
   third-party image services. Their static frames also carry the full meaning.
 

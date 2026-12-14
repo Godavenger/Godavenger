@@ -1,96 +1,149 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="320" viewBox="0 0 1000 320" role="img" aria-labelledby="title description">
-  <title id="title">Sharanya Mondal — AI / ML Engineer in Progress</title>
-  <desc id="description">Research, experimentation, and engineering. Curious Mind. Research-Driven. Builder at Heart. A cyan neural network glows softly against a dark research notebook background.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 360" width="1080" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">Sharanya Mondal â€” AI/ML engineer in progress</title>
+  <desc id="desc">An Earth observation satellite crosses the evening sky above a river winding through snowcapped mountains.</desc>
   <defs>
-    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#0c1721"/>
-      <stop offset="1" stop-color="#070d14"/>
-    </linearGradient>
-    <radialGradient id="atmosphere">
-      <stop stop-color="#16424d" stop-opacity=".4"/>
-      <stop offset="1" stop-color="#16424d" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="rule">
-      <stop stop-color="#67dfeb" stop-opacity=".7"/>
-      <stop offset="1" stop-color="#67dfeb" stop-opacity="0"/>
-    </linearGradient>
-    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M24 0H0V24" fill="none" stroke="#9ec9d4" stroke-opacity=".035"/>
-    </pattern>
-    <filter id="glow" x="-150%" y="-150%" width="400%" height="400%">
-      <feGaussianBlur stdDeviation="2.5"/>
-    </filter>
+    <clipPath id="frame"><rect width="1080" height="360" rx="18"/></clipPath>
+    <clipPath id="sun"><circle cx="867" cy="176" r="113"/></clipPath>
+    <path id="star" d="M0-6Q.6-.6 5 0Q.6.6 0 6Q-.6.6-5 0Q-.6-.6 0-6" fill="#fff6d9"/>
+    <path id="fir" d="M0-100L-3-84L-2-86L-8-73L-5-74L-12-62L-6-65L-15-49L-9-52L-18-39L-13-39L-22-25L-12-29L-24-13L-17-14L-27-3L-11-6L-2-5L-2 4H2V-7L11-5L25-4L16-15L23-13L12-28L20-25L12-40L19-37L10-53L15-51L7-64L11-62L5-74L8-73L2-87L3-85Z"/>
+    <g id="grove">
+      <use href="#fir" transform="scale(.41 .47)"/>
+      <use href="#fir" transform="translate(14 1) scale(.24 .32)"/>
+      <use href="#fir" transform="translate(24 0) scale(.49 .58)"/>
+      <use href="#fir" transform="translate(37 -1) scale(.37 .42)"/>
+      <use href="#fir" transform="translate(48 1) scale(.27 .31)"/>
+      <use href="#fir" transform="translate(59 0) scale(.44 .51)"/>
+      <use href="#fir" transform="translate(71 0) scale(.27 .38)"/>
+    </g>
+    <g id="panel">
+      <path d="M31-18H100V18H31Z" fill="#186780" stroke="#88d3d5" stroke-width="2.4"/>
+      <path d="M33-16H98V-11H33Z" fill="#318aa0"/>
+      <path d="M43-17V17M54-17V17M66-17V17M77-17V17M88-17V17M32-6H100M32 6H100" fill="none" stroke="#83ced3" stroke-width="1.2"/>
+      <path d="M31-18H100" stroke="#fff1c7" stroke-width="2.8"/>
+    </g>
     <style>
-      .sans { font-family: 'Segoe UI', Arial, sans-serif; }
-      .mono { font-family: 'Cascadia Code', Consolas, monospace; }
-      .signal { stroke-dasharray: 5 51; animation: signal 11s linear infinite; }
-      .signal.delayed { animation-delay: -5.5s; }
-      .breathe { animation: breathe 6s ease-in-out infinite; }
-      .breathe.delayed { animation-delay: -3s; }
-      @keyframes signal { to { stroke-dashoffset: -112; } }
-      @keyframes breathe { 0%, 100% { opacity: .42; } 50% { opacity: .85; } }
+      text { font-family: Arial, 'Helvetica Neue', sans-serif }
+      .narrow { display: none }
+      .orbit { animation: orbit 16s ease-in-out infinite }
+      .light { animation: light 5s ease-in-out infinite }
+      .water { animation: water 6s ease-in-out infinite }
+      @keyframes orbit { 0%,100% { transform: translate(-7px,4px) } 50% { transform: translate(8px,-5px) } }
+      @keyframes light { 0%,100% { opacity: .45 } 50% { opacity: 1 } }
+      @keyframes water { 0%,100% { transform: translateX(-4px) } 50% { transform: translateX(4px) } }
+      @media (max-width: 560px) {
+        .wide { display: none }
+        .narrow { display: inline }
+      }
       @media (prefers-reduced-motion: reduce) {
-        .signal, .breathe { animation: none !important; }
+        .orbit, .light, .water { animation: none }
       }
     </style>
   </defs>
-
-  <rect x=".5" y=".5" width="999" height="319" rx="16" fill="url(#background)" stroke="#223341"/>
-  <rect x="1" y="1" width="998" height="318" rx="16" fill="url(#grid)"/>
-  <ellipse cx="817" cy="151" rx="218" ry="200" fill="url(#atmosphere)"/>
-  <path d="M46 1H154" stroke="#6ce3ed" stroke-opacity=".65"/>
-
-  <g class="sans">
-    <text x="46" y="42" class="mono" font-size="10" letter-spacing="2" fill="#7b9fac">GODAVENGER / RESEARCH NOTEBOOK</text>
-    <text x="43" y="113" font-size="55" font-weight="600" letter-spacing="-2" fill="#edf6fb">Sharanya Mondal</text>
-    <text x="46" y="156" font-size="24" font-weight="400" letter-spacing="-.4" fill="#78dbe5">AI / ML Engineer in Progress</text>
-    <text x="46" y="202" font-size="15" letter-spacing=".4" fill="#a8bbc8">Research <tspan fill="#4d7583">·</tspan> Experimentation <tspan fill="#4d7583">·</tspan> Engineering</text>
-    <path d="M46 232H553" stroke="url(#rule)"/>
-    <text x="46" y="267" font-size="15" letter-spacing=".1" fill="#c6d5df">Curious Mind. Research-Driven. Builder at Heart.</text>
-    <text x="46" y="294" class="mono" font-size="9" letter-spacing="1.5" fill="#668593">KEEP ASKING. KEEP BUILDING.</text>
-  </g>
-
-  <g aria-hidden="true">
-    <path d="M655 65V48H673M937 48H955V65M655 253V270H673M937 270H955V253" fill="none" stroke="#497682" stroke-opacity=".7"/>
-    <text x="677" y="59" class="mono" font-size="8" letter-spacing="1.8" fill="#7b9fac">PATTERNS INTO POSSIBILITIES</text>
-
-    <g fill="none" stroke="#6095a3" stroke-width="1" stroke-opacity=".23">
-      <path d="M692 109L767 91M692 109L767 137M692 109L767 183M692 161L767 91M692 161L767 137M692 161L767 183M692 161L767 229M692 213L767 137M692 213L767 183M692 213L767 229"/>
-      <path d="M767 91L841 109M767 91L841 161M767 137L841 109M767 137L841 161M767 137L841 213M767 183L841 109M767 183L841 161M767 183L841 213M767 229L841 161M767 229L841 213"/>
-      <path d="M841 109L916 137M841 109L916 185M841 161L916 137M841 161L916 185M841 213L916 137M841 213L916 185"/>
+  <g clip-path="url(#frame)">
+    <path fill="#092839" d="M0 0H1080V360H0Z"/>
+    <!-- Twilight -->
+    <g fill="#a8dedb">
+      <path d="M221 25h2v2h-2zM412 19h2v2h-2zM569 40h2v2h-2zM652 23h3v3h-3zM705 44h2v2h-2zM844 32h3v3h-3zM917 47h2v2h-2zM964 24h2v2h-2zM1006 79h3v3h-3zM1058 53h2v2h-2zM528 191h2v2h-2zM698 170h2v2h-2zM626 169h3v3h-3z"/>
     </g>
-    <g fill="none" stroke="#70d9e7" stroke-width="1.1" stroke-opacity=".45">
-      <path d="M692 109L767 137L841 161L916 137"/>
-      <path d="M692 213L767 183L841 161L916 185"/>
+    <g class="light">
+      <use href="#star" x="157" y="21"/>
+      <use href="#star" x="533" y="35"/>
+      <use href="#star" x="594" y="147"/>
+      <use href="#star" x="827" y="44"/>
+      <use href="#star" x="993" y="46"/>
+      <use href="#star" x="1052" y="103"/>
     </g>
-    <g fill="none" stroke="#b2f5fb" stroke-width="1.5" stroke-opacity=".85">
-      <path class="signal" d="M692 109L767 137L841 161L916 137"/>
-      <path class="signal delayed" d="M692 213L767 183L841 161L916 185"/>
+    <g clip-path="url(#sun)">
+      <circle cx="867" cy="176" r="113" fill="#ffcc8d"/>
+      <path fill="#ffad72" d="M746 143H988V300H746Z"/>
+      <path fill="#fa8862" d="M746 177H988V300H746Z"/>
+      <path fill="#ffedbe" d="M823 101H990V109H953L936 105H851Z"/>
+      <path fill="#ffe1a6" d="M739 126H798L865 131H739ZM900 133H980V137H888Z"/>
+      <path fill="#ffe0a6" d="M755 154H857L878 158H755ZM817 166H925L889 169H817Z"/>
     </g>
-
-    <g fill="#0d202b" stroke="#548c9c" stroke-width="1.2">
-      <circle cx="692" cy="109" r="5"/><circle cx="692" cy="161" r="5"/><circle cx="692" cy="213" r="5"/>
-      <circle cx="767" cy="91" r="5"/><circle cx="767" cy="137" r="5"/><circle cx="767" cy="183" r="5"/><circle cx="767" cy="229" r="5"/>
-      <circle cx="841" cy="109" r="5"/><circle cx="841" cy="161" r="6"/><circle cx="841" cy="213" r="5"/>
-      <circle cx="916" cy="137" r="5"/><circle cx="916" cy="185" r="5"/>
+    <path fill="#498193" d="M963 105H1001L1047 109H958ZM556 179H656L695 182H562ZM595 194H678L641 197H580ZM756 126H716L684 131H754Z"/>
+    <path fill="#2e6176" d="M94 226H423L381 220H136ZM422 209H580L533 205H471ZM1013 83H1080V86H997Z"/>
+    <!-- Solar arrays, instrument housing and antenna -->
+    <g class="orbit">
+      <g transform="translate(718 82) rotate(-27) scale(.88)">
+        <path fill="#fff2cd" d="M-39-4H39V4H-39Z"/>
+        <use href="#panel"/>
+        <use href="#panel" transform="scale(-1 1)"/>
+        <path d="M0-17V-36M-10-31H10M-13 15V34M12 13V31" stroke="#d7e9db" stroke-width="3"/>
+        <circle cy="-37" r="3" fill="#f7a06d"/>
+        <path d="M-21-22H15L23-14V16L17 23H-18L-23 18V-15Z" fill="#fff2ce"/>
+        <path d="M-21-14H13V17H-21Z" fill="#e99958"/>
+        <path d="M12-14L23-18V17L12 22Z" fill="#b75740"/>
+        <path d="M-20-14H12M-20 15H12" stroke="#ffce73" stroke-width="3"/>
+        <circle cx="-5" cy="1" r="10" fill="#0e374a" stroke="#fff2ce" stroke-width="2.5"/>
+        <circle cx="-3" cy="-1" r="4" fill="#6fd4d5"/>
+        <path d="M-17 28Q0 16 17 28Q0 39-17 28Z" fill="#ca7450"/>
+        <path d="M-18 28Q0 22 18 28Q0 14-18 28Z" fill="#fff4d8"/>
+        <path d="M0 29V39" stroke="#ffe6ae" stroke-width="2"/>
+        <circle cy="39" r="3" fill="#ffe6ae"/>
+        <use href="#star" x="100" y="-18"/>
+      </g>
     </g>
-    <g fill="#7ae6f0">
-      <circle cx="692" cy="109" r="2"/><circle cx="767" cy="137" r="2"/>
-      <circle cx="767" cy="183" r="2"/><circle cx="841" cy="161" r="2.5"/>
-      <circle cx="916" cy="137" r="2"/><circle cx="916" cy="185" r="2"/>
+    <!-- Distant ridges and central glacier -->
+    <path fill="#5ca5b3" d="M0 196L38 211L83 207L124 227L160 232L216 245L300 235L331 238L385 227L414 232L472 211L485 212L504 203L548 211L581 187L606 202L633 200L666 174L682 180L702 165L729 192L742 195L780 186L812 207L846 182L858 180L881 169L901 181L959 201L1080 153V293H0Z"/>
+    <path fill="#acded9" d="M565 198L581 187L606 202L583 195L575 196L580 192ZM627 208L666 174L682 180L702 165L729 192L715 186L703 175L696 190L699 174L683 190L677 184L670 183L674 188L663 182L657 190L658 184ZM841 189L858 180L881 169L899 180L882 175L878 182L877 175L865 185L863 182Z"/>
+    <path fill="#397f90" d="M238 279L359 232L403 249L445 240L499 220L516 226L570 217L606 229L646 202L662 205L684 188L720 206L753 158L768 153L783 133L813 166L825 170L857 208L888 222L1080 191V289Z"/>
+    <path fill="#d1efe0" d="M722 204L753 158L768 153L783 133L813 166L825 170L853 205L821 184L810 181L786 150L792 166L781 155L775 162L763 178L765 165L753 171L744 189L748 175Z"/>
+    <path fill="#83c3c6" d="M783 133L819 174L827 175L857 208L840 193L812 181L807 171L803 173L786 150L792 166L781 155Z"/>
+    <path fill="#235970" d="M780 157L774 187L780 181L774 192L767 216L795 188L800 193L827 223L816 201L836 215L793 170L783 165ZM693 228L718 217L750 174L747 198L760 181L754 207L749 217Z"/>
+    <!-- Sunlit eastern face -->
+    <path fill="#29667a" d="M809 248L853 212L872 209L896 180L911 172L946 131L960 126L976 106L996 125L1007 126L1041 161L1066 150L1080 158V286Z"/>
+    <path fill="#ffe3ac" d="M844 224L896 180L911 172L946 131L960 126L976 106L996 125L1007 126L1041 161L1013 145L995 133L986 135L980 119L968 139L953 145L955 152L932 164L933 156L918 178L901 188L895 187L889 199L875 210L877 203Z"/>
+    <path fill="#8bc7c6" d="M976 106L996 125L1007 126L1041 161L1013 145L999 139L1005 153L991 145L987 153L981 133L971 157L966 154L949 186L950 169L925 187L957 146L968 139L975 122Z"/>
+    <path fill="#17445b" d="M977 134L982 162L987 157L1002 183L1025 194L1043 178L1080 164V241L890 241L947 194L966 176ZM926 185L883 225L850 233L886 213L904 194L901 201Z"/>
+    <path fill="#1c5669" d="M0 204L48 223L95 226L151 246L205 252L262 242L318 247L359 243L421 251L493 234L542 226L586 239L626 224L643 226L670 210L708 214L780 231L828 252L923 260V309H0Z"/>
+    <path fill="#328897" d="M426 254L494 234L548 229L509 232L496 237L487 238L488 241ZM603 240L651 226L670 210L709 214L678 215L660 228L642 235L625 235Z"/>
+    <!-- The river widens toward the viewer -->
+    <path fill="#65c6c8" d="M565 256H1066V360H340Z"/>
+    <path fill="#ffcc8d" d="M783 255H933L861 262L872 268L813 270L836 264L796 263L825 260H764Z"/>
+    <path fill="#123e50" d="M1080 165L1024 197L988 207L960 217L921 221L895 238L850 246L826 253L788 255L854 257L925 258L890 264L1080 270Z"/>
+    <path fill="#0e384c" d="M0 219L48 240L111 242L177 261L244 273L343 260L386 273L483 260L553 247L590 252L626 243L688 237L727 246L745 251L765 252L809 259L718 261L813 264Q777 267 742 268L715 273L720 277L726 283H0Z"/>
+    <path fill="#195365" d="M1080 248L978 251L929 261Q877 268 861 269L753 272Q883 284 862 291L771 310L1002 340L1080 330Z"/>
+    <path fill="#c0ead9" d="M649 275L732 277Q879 281 762 298Q665 314 677 322L814 338L542 360H526Q486 320 684 300Q826 286 743 281Z"/>
+    <path fill="#0b2b3b" d="M0 239L120 270L221 283L321 285L388 280L445 271L487 268L549 270L578 268L610 264L652 267L730 272L654 274L640 277L510 280L693 283L743 287Q728 291 660 293L562 300L506 314L434 339L443 360H0Z"/>
+    <path fill="#0b3043" d="M1080 227L1043 230L1005 247L959 263L943 271L862 274L826 275L914 280L809 282L838 285Q897 289 775 304Q706 314 730 318L944 335L1080 320Z"/>
+    <path fill="#226d7b" d="M405 352Q396 336 505 314L604 297L704 292L603 302Q462 325 477 348L571 360H406Z"/>
+    <g class="water" fill="#ffefbe">
+      <path d="M752 264H784V266H752ZM831 266H853V268H831ZM757 282H794V284H757ZM728 297H771V299H728ZM650 307H711V309H650ZM606 313H646V316H606ZM582 323H621V326H582ZM632 332H709V334H632ZM607 341H665V344H607Z"/>
     </g>
-    <g class="breathe" fill="#67e5ef" filter="url(#glow)" opacity=".42">
-      <circle cx="767" cy="137" r="5"/><circle cx="841" cy="161" r="7"/>
+    <!-- Forested banks -->
+    <g fill="#0b2b3b">
+      <use href="#grove" transform="translate(428 276) scale(1.12 .5)"/>
+      <use href="#grove" transform="translate(505 276) scale(.91 .39)"/>
+      <use href="#grove" transform="translate(560 270) scale(.68 .34)"/>
+      <use href="#grove" transform="translate(613 269) scale(.53 .28)"/>
+      <use href="#grove" transform="translate(648 270) scale(.34 .18)"/>
     </g>
-    <g class="breathe delayed" fill="#67e5ef" filter="url(#glow)" opacity=".42">
-      <circle cx="767" cy="183" r="4"/><circle cx="916" cy="185" r="4"/>
+    <g fill="#0b3043">
+      <use href="#grove" transform="translate(895 277) scale(.65 .36)"/>
+      <use href="#grove" transform="translate(935 274) scale(.77 .53)"/>
+      <use href="#grove" transform="translate(973 266) scale(1 .85)"/>
+      <use href="#grove" transform="translate(1027 253) scale(1.2 1)"/>
     </g>
-    <g class="mono" font-size="8" letter-spacing="1.4" fill="#668593">
-      <text x="692" y="256" text-anchor="middle">SIGNAL</text>
-      <text x="803" y="256" text-anchor="middle">CONNECTION</text>
-      <text x="916" y="256" text-anchor="middle">IDEA</text>
+    <g fill="#041b2a">
+      <path d="M0 249L106 277L159 297L208 295L297 304L381 319L428 319L489 335Q368 344 399 360H0ZM1080 275L1005 288L957 302L917 307L906 313L826 318L882 322L833 326L770 332L818 338L729 335L690 340L768 350L686 356L669 360H1080Z"/>
+      <use href="#grove" transform="translate(-3 291) scale(1.45 1.17)"/>
+      <use href="#grove" transform="translate(100 303) scale(1.55 1.29)"/>
+      <use href="#grove" transform="translate(198 311) scale(1.47 .84)"/>
+      <use href="#grove" transform="translate(299 324) scale(1.36 .68)"/>
+      <use href="#grove" transform="translate(393 331) scale(.64 .45)"/>
+      <use href="#fir" transform="translate(62 293) scale(.90 .68)"/>
+      <use href="#fir" transform="translate(232 312) scale(.76 .94)"/>
+      <use href="#grove" transform="translate(885 319) scale(1.05 .67)"/>
+      <use href="#grove" transform="translate(942 315) scale(1.4 1.13)"/>
+      <use href="#grove" transform="translate(1001 297) scale(1.55 1.62)"/>
+      <use href="#fir" transform="translate(986 304) scale(.81 .94)"/>
+      <use href="#fir" transform="translate(1065 289) scale(1.14 1.49)"/>
     </g>
-    <circle cx="661" cy="293" r="2" fill="#75d8e2"/>
-    <text x="672" y="296" class="mono" font-size="8" letter-spacing="1.2" fill="#76929f">ALWAYS A WORK IN PROGRESS</text>
+    <g class="wide">
+      <text x="51" y="121" fill="#fff7e3" textLength="531" lengthAdjust="spacingAndGlyphs" font-size="72" letter-spacing="-3.6" font-weight="700">Sharanya Mondal</text>
+      <text x="55" y="174" fill="#92e3de" font-size="32" letter-spacing="-.45">AI/ML engineer in progress</text>
+    </g>
+    <text class="narrow" x="45" y="106" fill="#fff7e3" font-size="100" letter-spacing="-5" font-weight="700">Sharanya<tspan x="45" y="197">Mondal</tspan></text>
   </g>
 </svg>

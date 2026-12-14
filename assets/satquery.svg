@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 96" width="120" height="96" role="img" aria-label="SatQuery AI">
+  <defs><clipPath id="tile"><rect width="96" height="96" rx="21"/></clipPath></defs>
+  <g clip-path="url(#tile)">
+    <rect width="96" height="96" fill="#092839"/>
+    <circle cx="65" cy="38" r="22" fill="#ffbf7e"/>
+    <path fill="#f88b61" d="M44 43H86Q83 59 65 60Q48 59 44 43Z"/>
+    <path fill="#fff7e3" d="M17 15L18.5 20L23 21L18.5 22.5L17 27L15.5 22.5L11 21L15.5 20Z"/>
+    <path fill="#62b7bd" d="M0 64L33 29L47 45L53 44L71 64L83 48L96 55V96H0Z"/>
+    <path fill="#287289" d="M34 30L45 43L53 44L73 64L49 66L35 47ZM0 65L16 51L26 68L0 70Z"/>
+    <path fill="#fff7e3" d="M16 47L33 29L47 45L53 44L62 55L50 50L47 52L33 39L33 48L28 43Z"/>
+    <path fill="#133d4e" d="M0 60L36 68L57 67L96 54V96H0Z"/>
+    <path fill="#8ce0d9" d="M17 68H74L52 74L64 76Q86 79 45 86Q35 89 57 96H27Q8 87 45 82Q61 80 48 79Q21 76 49 71Z"/>
+  </g>
+</svg>
